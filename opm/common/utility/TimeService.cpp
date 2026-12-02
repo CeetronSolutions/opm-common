@@ -190,7 +190,8 @@ std::time_t portable_timegm(const std::tm* t)
         month += 12 * years_diff;
     }
     int days_from_1970 = days_from_civil(year, month + 1, t->tm_mday);
-    return 60 * (60 * (24L * days_from_1970 + t->tm_hour) + t->tm_min) + t->tm_sec;
+    const auto days = static_cast<std::int64_t>(days_from_1970);
+    return static_cast<std::time_t>((((days * 24 + t->tm_hour) * 60 + t->tm_min) * 60 + t->tm_sec));    
 }
 
 std::time_t timeFromEclipse(const DeckRecord &dateRecord) {
