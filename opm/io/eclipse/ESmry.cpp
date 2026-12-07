@@ -934,6 +934,12 @@ void ESmry::loadData() const
                     OPM_THROW(std::runtime_error, "??Error reading binary data, inconsistent header "
                                                   "data or incorrect number of elements");
 
+                // The element count must not exceed the number of remaining parameters, otherwise
+                // keywpos[p] is accessed out of bounds when the data file is corrupt or incomplete
+                if (num > rest)
+                    OPM_THROW(std::runtime_error, "Error reading binary data, block contains more elements "
+                                                  "than the remaining number of parameters");
+
                 for (int i = 0; i < num; ++i, ++p) {
                     float value;
                     fileH.read(reinterpret_cast<char*>(&value), sizeOfReal);
